@@ -1,0 +1,84 @@
+{
+  "mode": "local",
+  "outage_experiment": {
+    "generated_rows": 270,
+    "synced_rows": 270,
+    "delivery_ratio_pct": 100.0,
+    "data_loss_count": 0,
+    "data_loss_pct": 0.0,
+    "peak_buffer_depth": 90,
+    "local_recovery_time_sec": 0.0013
+  },
+  "batch_sweep": {
+    "optimal_batch_size": 50,
+    "peak_flush_throughput_rows_per_sec": 121428.78,
+    "sweep_results": [
+      {
+        "mode": "local",
+        "batch_size": 1,
+        "rows_flushed": 150,
+        "batches_sent": 150,
+        "elapsed_sec": 0.0105,
+        "throughput_rows_per_sec": 14313.21
+      },
+      {
+        "mode": "local",
+        "batch_size": 5,
+        "rows_flushed": 150,
+        "batches_sent": 30,
+        "elapsed_sec": 0.0026,
+        "throughput_rows_per_sec": 57866.66
+      },
+      {
+        "mode": "local",
+        "batch_size": 10,
+        "rows_flushed": 150,
+        "batches_sent": 15,
+        "elapsed_sec": 0.0019,
+        "throughput_rows_per_sec": 78805.64
+      },
+      {
+        "mode": "local",
+        "batch_size": 25,
+        "rows_flushed": 150,
+        "batches_sent": 6,
+        "elapsed_sec": 0.0014,
+        "throughput_rows_per_sec": 108777.79
+      },
+      {
+        "mode": "local",
+        "batch_size": 50,
+        "rows_flushed": 150,
+        "batches_sent": 3,
+        "elapsed_sec": 0.0012,
+        "throughput_rows_per_sec": 121428.78
+      },
+      {
+        "mode": "local",
+        "batch_size": 100,
+        "rows_flushed": 150,
+        "batches_sent": 3,
+        "elapsed_sec": 0.0018,
+        "throughput_rows_per_sec": 85235.31
+      }
+    ]
+  },
+  "latency": {
+    "mode": "local",
+    "count": 210,
+    "mean": 0.206,
+    "median": 0.137,
+    "p95": 0.605,
+    "max": 2.067
+  },
+  "alarms": {
+    "alarm_events_count": 23,
+    "local_eval_delay_ms": {
+      "count": 23,
+      "mean": 0.019,
+      "median": 0.019,
+      "p95": 0.021,
+      "max": 0.022
+    }
+  }
+}

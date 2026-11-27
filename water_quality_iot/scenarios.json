@@ -1,0 +1,28 @@
+{
+  "default_scenario": "manual",
+  "scenarios": {
+    "manual": {
+      "description": "No automatic triggers; operator controls events and outages via commands.",
+      "events": []
+    },
+    "demo_full": {
+      "description": "Repeatable 3-minute demonstration: baseline -> flood contamination -> outage -> recovery -> supply cut.",
+      "events": [
+        { "at_sec": 12, "action": "event", "target": null, "note": "Monsoon rainfall silt/sewage intrusion begins" },
+        { "at_sec": 45, "action": "outage", "target": null, "note": "Cellular backhaul lost at flood peak" },
+        { "at_sec": 75, "action": "online", "target": null, "note": "Cellular backhaul restored; batched backfill begins" },
+        { "at_sec": 105, "action": "supply_cut", "target": "NODE-03", "note": "Intake pump/pipe shutdown at Bidur Ward 3" },
+        { "at_sec": 125, "action": "supply_restore", "target": "NODE-03", "note": "Supply restored at Bidur Ward 3" }
+      ]
+    },
+    "outage_resilience": {
+      "description": "Short outage-and-backfill experiment sequence.",
+      "events": [
+        { "at_sec": 10, "action": "event", "target": null },
+        { "at_sec": 20, "action": "outage", "target": null },
+        { "at_sec": 50, "action": "online", "target": null }
+      ]
+    }
+  }
+}
+

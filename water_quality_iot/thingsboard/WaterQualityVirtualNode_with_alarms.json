@@ -1,0 +1,499 @@
+{
+    "entityType": "DEVICE_PROFILE",
+    "entity": {
+        "name": "WaterQualityVirtualNode",
+        "description": "Virtual post-flood water-quality node. Simulated data only; coordinates illustrative; screening tool; does not detect pathogens.",
+        "image": null,
+        "type": "DEFAULT",
+        "transportType": "MQTT",
+        "provisionType": "DISABLED",
+        "defaultRuleChainId": null,
+        "defaultDashboardId": null,
+        "defaultQueueName": null,
+        "provisionDeviceKey": null,
+        "firmwareId": null,
+        "softwareId": null,
+        "defaultEdgeRuleChainId": null,
+        "default": false,
+        "profileData": {
+            "configuration": {
+                "type": "DEFAULT"
+            },
+            "transportConfiguration": {
+                "type": "MQTT",
+                "deviceTelemetryTopic": "v1/devices/me/telemetry",
+                "deviceAttributesTopic": "v1/devices/me/attributes",
+                "deviceAttributesSubscribeTopic": "v1/devices/me/attributes",
+                "transportPayloadTypeConfiguration": {
+                    "transportPayloadType": "JSON"
+                },
+                "sparkplug": false,
+                "sparkplugAttributesMetricNames": [
+                    "Properties/*",
+                    "Device Control/*",
+                    "Node Control/*"
+                ],
+                "sendAckOnValidationException": false
+            },
+            "provisionConfiguration": {
+                "type": "DISABLED",
+                "provisionDeviceSecret": null
+            },
+            "alarms": [
+                {
+                    "id": "wq-alarm-1",
+                    "alarmType": "High Turbidity",
+                    "createRules": {
+                        "WARNING": {
+                            "condition": {
+                                "condition": [
+                                    {
+                                        "key": {
+                                            "type": "TIME_SERIES",
+                                            "key": "turbidity_ntu"
+                                        },
+                                        "valueType": "NUMERIC",
+                                        "value": null,
+                                        "predicate": {
+                                            "type": "NUMERIC",
+                                            "operation": "GREATER",
+                                            "value": {
+                                                "defaultValue": 50,
+                                                "userValue": null,
+                                                "dynamicValue": null
+                                            }
+                                        }
+                                    }
+                                ],
+                                "spec": {
+                                    "type": "SIMPLE"
+                                }
+                            },
+                            "schedule": null,
+                            "alarmDetails": "{\"sensor\": \"turbidity_ntu\", \"description\": \"Turbidity above 50 NTU; clears below 40 NTU\"}",
+                            "dashboardId": null
+                        }
+                    },
+                    "clearRule": {
+                        "condition": {
+                            "condition": [
+                                {
+                                    "key": {
+                                        "type": "TIME_SERIES",
+                                        "key": "turbidity_ntu"
+                                    },
+                                    "valueType": "NUMERIC",
+                                    "value": null,
+                                    "predicate": {
+                                        "type": "NUMERIC",
+                                        "operation": "LESS",
+                                        "value": {
+                                            "defaultValue": 40,
+                                            "userValue": null,
+                                            "dynamicValue": null
+                                        }
+                                    }
+                                }
+                            ],
+                            "spec": {
+                                "type": "SIMPLE"
+                            }
+                        },
+                        "schedule": null,
+                        "alarmDetails": null,
+                        "dashboardId": null
+                    },
+                    "propagate": false,
+                    "propagateToOwner": false,
+                    "propagateToOwnerHierarchy": false,
+                    "propagateToTenant": false,
+                    "propagateRelationTypes": null
+                },
+                {
+                    "id": "wq-alarm-2",
+                    "alarmType": "Gross Contamination",
+                    "createRules": {
+                        "CRITICAL": {
+                            "condition": {
+                                "condition": [
+                                    {
+                                        "key": {
+                                            "type": "TIME_SERIES",
+                                            "key": "turbidity_ntu"
+                                        },
+                                        "valueType": "NUMERIC",
+                                        "value": null,
+                                        "predicate": {
+                                            "type": "NUMERIC",
+                                            "operation": "GREATER",
+                                            "value": {
+                                                "defaultValue": 200,
+                                                "userValue": null,
+                                                "dynamicValue": null
+                                            }
+                                        }
+                                    }
+                                ],
+                                "spec": {
+                                    "type": "SIMPLE"
+                                }
+                            },
+                            "schedule": null,
+                            "alarmDetails": "{\"sensor\": \"turbidity_ntu\", \"description\": \"Turbidity above 200 NTU; clears below 150 NTU\"}",
+                            "dashboardId": null
+                        }
+                    },
+                    "clearRule": {
+                        "condition": {
+                            "condition": [
+                                {
+                                    "key": {
+                                        "type": "TIME_SERIES",
+                                        "key": "turbidity_ntu"
+                                    },
+                                    "valueType": "NUMERIC",
+                                    "value": null,
+                                    "predicate": {
+                                        "type": "NUMERIC",
+                                        "operation": "LESS",
+                                        "value": {
+                                            "defaultValue": 150,
+                                            "userValue": null,
+                                            "dynamicValue": null
+                                        }
+                                    }
+                                }
+                            ],
+                            "spec": {
+                                "type": "SIMPLE"
+                            }
+                        },
+                        "schedule": null,
+                        "alarmDetails": null,
+                        "dashboardId": null
+                    },
+                    "propagate": false,
+                    "propagateToOwner": false,
+                    "propagateToOwnerHierarchy": false,
+                    "propagateToTenant": false,
+                    "propagateRelationTypes": null
+                },
+                {
+                    "id": "wq-alarm-3",
+                    "alarmType": "pH Out of Range",
+                    "createRules": {
+                        "CRITICAL": {
+                            "condition": {
+                                "condition": [
+                                    {
+                                        "key": {
+                                            "type": "TIME_SERIES",
+                                            "key": "ph"
+                                        },
+                                        "valueType": "NUMERIC",
+                                        "value": null,
+                                        "predicate": {
+                                            "type": "COMPLEX",
+                                            "operation": "OR",
+                                            "predicates": [
+                                                {
+                                                    "type": "NUMERIC",
+                                                    "operation": "LESS",
+                                                    "value": {
+                                                        "defaultValue": 6.5,
+                                                        "userValue": null,
+                                                        "dynamicValue": null
+                                                    }
+                                                },
+                                                {
+                                                    "type": "NUMERIC",
+                                                    "operation": "GREATER",
+                                                    "value": {
+                                                        "defaultValue": 8.5,
+                                                        "userValue": null,
+                                                        "dynamicValue": null
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "spec": {
+                                    "type": "SIMPLE"
+                                }
+                            },
+                            "schedule": null,
+                            "alarmDetails": "{\"sensor\": \"ph\", \"description\": \"pH below 6.5 or above 8.5; clears between 6.7 and 8.3\"}",
+                            "dashboardId": null
+                        }
+                    },
+                    "clearRule": {
+                        "condition": {
+                            "condition": [
+                                {
+                                    "key": {
+                                        "type": "TIME_SERIES",
+                                        "key": "ph"
+                                    },
+                                    "valueType": "NUMERIC",
+                                    "value": null,
+                                    "predicate": {
+                                        "type": "COMPLEX",
+                                        "operation": "AND",
+                                        "predicates": [
+                                            {
+                                                "type": "NUMERIC",
+                                                "operation": "GREATER_OR_EQUAL",
+                                                "value": {
+                                                    "defaultValue": 6.7,
+                                                    "userValue": null,
+                                                    "dynamicValue": null
+                                                }
+                                            },
+                                            {
+                                                "type": "NUMERIC",
+                                                "operation": "LESS_OR_EQUAL",
+                                                "value": {
+                                                    "defaultValue": 8.3,
+                                                    "userValue": null,
+                                                    "dynamicValue": null
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "spec": {
+                                "type": "SIMPLE"
+                            }
+                        },
+                        "schedule": null,
+                        "alarmDetails": null,
+                        "dashboardId": null
+                    },
+                    "propagate": false,
+                    "propagateToOwner": false,
+                    "propagateToOwnerHierarchy": false,
+                    "propagateToTenant": false,
+                    "propagateRelationTypes": null
+                },
+                {
+                    "id": "wq-alarm-4",
+                    "alarmType": "High TDS",
+                    "createRules": {
+                        "CRITICAL": {
+                            "condition": {
+                                "condition": [
+                                    {
+                                        "key": {
+                                            "type": "TIME_SERIES",
+                                            "key": "tds_ppm"
+                                        },
+                                        "valueType": "NUMERIC",
+                                        "value": null,
+                                        "predicate": {
+                                            "type": "NUMERIC",
+                                            "operation": "GREATER",
+                                            "value": {
+                                                "defaultValue": 500,
+                                                "userValue": null,
+                                                "dynamicValue": null
+                                            }
+                                        }
+                                    }
+                                ],
+                                "spec": {
+                                    "type": "SIMPLE"
+                                }
+                            },
+                            "schedule": null,
+                            "alarmDetails": "{\"sensor\": \"tds_ppm\", \"description\": \"TDS above 500 ppm; clears below 450 ppm\"}",
+                            "dashboardId": null
+                        }
+                    },
+                    "clearRule": {
+                        "condition": {
+                            "condition": [
+                                {
+                                    "key": {
+                                        "type": "TIME_SERIES",
+                                        "key": "tds_ppm"
+                                    },
+                                    "valueType": "NUMERIC",
+                                    "value": null,
+                                    "predicate": {
+                                        "type": "NUMERIC",
+                                        "operation": "LESS",
+                                        "value": {
+                                            "defaultValue": 450,
+                                            "userValue": null,
+                                            "dynamicValue": null
+                                        }
+                                    }
+                                }
+                            ],
+                            "spec": {
+                                "type": "SIMPLE"
+                            }
+                        },
+                        "schedule": null,
+                        "alarmDetails": null,
+                        "dashboardId": null
+                    },
+                    "propagate": false,
+                    "propagateToOwner": false,
+                    "propagateToOwnerHierarchy": false,
+                    "propagateToTenant": false,
+                    "propagateRelationTypes": null
+                },
+                {
+                    "id": "wq-alarm-5",
+                    "alarmType": "Supply Interruption",
+                    "createRules": {
+                        "MAJOR": {
+                            "condition": {
+                                "condition": [
+                                    {
+                                        "key": {
+                                            "type": "TIME_SERIES",
+                                            "key": "flow_lpm"
+                                        },
+                                        "valueType": "NUMERIC",
+                                        "value": null,
+                                        "predicate": {
+                                            "type": "NUMERIC",
+                                            "operation": "EQUAL",
+                                            "value": {
+                                                "defaultValue": 0,
+                                                "userValue": null,
+                                                "dynamicValue": null
+                                            }
+                                        }
+                                    }
+                                ],
+                                "spec": {
+                                    "type": "DURATION",
+                                    "unit": "SECONDS",
+                                    "predicate": {
+                                        "defaultValue": 10,
+                                        "userValue": null,
+                                        "dynamicValue": null
+                                    }
+                                }
+                            },
+                            "schedule": null,
+                            "alarmDetails": "{\"sensor\": \"flow_lpm\", \"description\": \"Flow equal to 0 for 10 s; clears when flow is above 0\"}",
+                            "dashboardId": null
+                        }
+                    },
+                    "clearRule": {
+                        "condition": {
+                            "condition": [
+                                {
+                                    "key": {
+                                        "type": "TIME_SERIES",
+                                        "key": "flow_lpm"
+                                    },
+                                    "valueType": "NUMERIC",
+                                    "value": null,
+                                    "predicate": {
+                                        "type": "NUMERIC",
+                                        "operation": "GREATER",
+                                        "value": {
+                                            "defaultValue": 0,
+                                            "userValue": null,
+                                            "dynamicValue": null
+                                        }
+                                    }
+                                }
+                            ],
+                            "spec": {
+                                "type": "SIMPLE"
+                            }
+                        },
+                        "schedule": null,
+                        "alarmDetails": null,
+                        "dashboardId": null
+                    },
+                    "propagate": false,
+                    "propagateToOwner": false,
+                    "propagateToOwnerHierarchy": false,
+                    "propagateToTenant": false,
+                    "propagateRelationTypes": null
+                },
+                {
+                    "id": "wq-alarm-6",
+                    "alarmType": "Node Inactive",
+                    "createRules": {
+                        "CRITICAL": {
+                            "condition": {
+                                "condition": [
+                                    {
+                                        "key": {
+                                            "type": "SERVER_ATTRIBUTE",
+                                            "key": "active"
+                                        },
+                                        "valueType": "BOOLEAN",
+                                        "value": null,
+                                        "predicate": {
+                                            "type": "BOOLEAN",
+                                            "operation": "EQUAL",
+                                            "value": {
+                                                "defaultValue": false,
+                                                "userValue": null,
+                                                "dynamicValue": null
+                                            }
+                                        }
+                                    }
+                                ],
+                                "spec": {
+                                    "type": "SIMPLE"
+                                }
+                            },
+                            "schedule": null,
+                            "alarmDetails": "{\"sensor\": \"active\", \"description\": \"Device inactivity timeout exceeded; clears when telemetry resumes\"}",
+                            "dashboardId": null
+                        }
+                    },
+                    "clearRule": {
+                        "condition": {
+                            "condition": [
+                                {
+                                    "key": {
+                                        "type": "SERVER_ATTRIBUTE",
+                                        "key": "active"
+                                    },
+                                    "valueType": "BOOLEAN",
+                                    "value": null,
+                                    "predicate": {
+                                        "type": "BOOLEAN",
+                                        "operation": "EQUAL",
+                                        "value": {
+                                            "defaultValue": true,
+                                            "userValue": null,
+                                            "dynamicValue": null
+                                        }
+                                    }
+                                }
+                            ],
+                            "spec": {
+                                "type": "SIMPLE"
+                            }
+                        },
+                        "schedule": null,
+                        "alarmDetails": null,
+                        "dashboardId": null
+                    },
+                    "propagate": false,
+                    "propagateToOwner": false,
+                    "propagateToOwnerHierarchy": false,
+                    "propagateToTenant": false,
+                    "propagateRelationTypes": null
+                }
+            ]
+        }
+    },
+    "relations": null,
+    "attributes": null,
+    "calculatedFields": null
+}

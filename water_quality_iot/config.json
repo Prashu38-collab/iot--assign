@@ -1,0 +1,51 @@
+{
+  "location_region": "Bidur Municipality, Nuwakot, Nepal",
+  "sample_interval_sec": 2.0,
+  "time_compression_factor": 30.0,
+  "buffer": {
+    "db_path": "edge_buffer.db",
+    "max_rows": 3000,
+    "eviction_policy": "oldest_first",
+    "batch_size": 25
+  },
+  "mqtt": {
+    "qos": 1,
+    "keepalive_sec": 30,
+    "puback_timeout_sec": 5.0,
+    "reconnect_min_sec": 2.0,
+    "reconnect_max_sec": 60.0
+  },
+  "nodes": [
+    {
+      "node_id": "NODE-01",
+      "name": "Bidur Ward 1 (Trishuli Intake)",
+      "env_token_var": "TB_TOKEN_NODE1",
+      "latitude": 27.9225,
+      "longitude": 85.1496,
+      "onset_delay_sec": 0.0,
+      "severity_multiplier": 1.0,
+      "base_rssi_dbm": -68
+    },
+    {
+      "node_id": "NODE-02",
+      "name": "Bidur Ward 2 (Bidur Bazaar Station)",
+      "env_token_var": "TB_TOKEN_NODE2",
+      "latitude": 27.9062,
+      "longitude": 85.1593,
+      "onset_delay_sec": 8.0,
+      "severity_multiplier": 1.35,
+      "base_rssi_dbm": -74
+    },
+    {
+      "node_id": "NODE-03",
+      "name": "Bidur Ward 3 (Battar Supply Station)",
+      "env_token_var": "TB_TOKEN_NODE3",
+      "latitude": 27.9111,
+      "longitude": 85.1442,
+      "onset_delay_sec": 16.0,
+      "severity_multiplier": 0.75,
+      "base_rssi_dbm": -79
+    }
+  ]
+}
+

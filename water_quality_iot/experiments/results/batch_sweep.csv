@@ -1,0 +1,7 @@
+mode,batch_size,rows_flushed,batches_sent,elapsed_sec,throughput_rows_per_sec
+local,1,150,150,0.0105,14313.21
+local,5,150,30,0.0026,57866.66
+local,10,150,15,0.0019,78805.64
+local,25,150,6,0.0014,108777.79
+local,50,150,3,0.0012,121428.78
+local,100,150,3,0.0018,85235.31
